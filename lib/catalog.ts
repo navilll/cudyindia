@@ -1,0 +1,13 @@
+import data from './catalog.json';
+export type Product = {slug:string; title:string; name:string; model:string; description:string; images:string[]; tags:string[]; type:string;  categories:string[];groups:string[]};
+export type Category = {slug:string; name:string; image:string; products:string[];};
+export type Group = {slug:string;name:string;categories:Category[]};
+export const groups:Group[]=data.groups;
+export const products:Product[]=data.products;
+export const getGroup=(slug:string)=>groups.find(g=>g.slug===slug);
+export const getProduct=(slug:string)=>products.find(p=>p.slug===slug);
+export const getCategory=(group:Group,slug:string)=>group.categories.find(c=>c.slug===slug);
+export const groupProducts=(g:Group)=>products.filter(p=>p.groups.includes(g.slug));
+export const categoryProducts=(c:Category)=>c.products.map(getProduct).filter((p):p is Product=>!!p);
+export const productPath=(p:Product)=>'/products/'+p.slug+'/';
+export const categoryPath=(g:Group,c:Category)=>'/'+g.slug+'/'+c.slug+'/';
